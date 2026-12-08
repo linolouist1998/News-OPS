@@ -1,0 +1,33 @@
+
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: newsops-daily
+  namespace: newsops
+spec:
+  schedule: "0 8 * * *"
+  timeZone: Asia/Kolkata
+  concurrencyPolicy: Forbid
+  suspend: false
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      template:
+        spec:
+          containers:
+          - name: newsops-daily
+            image: newsops:v1
+            imagePullPolicy: Never
+            command:
+            - python3
+            - -m
+            - app.daily_worker
+            envFrom:
+            - configMapRef:
+                name: newsops-config
+            - secretRef:
+                name: newops-secret
+          restartPolicy: Never
+

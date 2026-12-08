@@ -1,0 +1,54 @@
+
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  labels:
+    app: newsops-db
+  name: newsops-db
+  namespace: newsops
+spec:
+  serviceName: newsops-db
+  replicas: 1
+  selector:
+    matchLabels:
+      app: newsops-db
+  template:
+    metadata:
+      labels:
+        app: newsops-db
+    spec:
+      containers:
+      - image: postgres:16
+        name: postgres
+        ports:
+        - containerPort: 5432
+        resources: {}
+
+        env:
+        - name: POSTGRES_DB
+          valueFrom:
+            configMapKeyRef:
+              name: newsops-config
+              key: POSTGRES_DB
+
+        - name: POSTGRES_USER
+          valueFrom:
+            secretKeyRef:
+              name: newops-secret
+              key: POSTGRES_USER
+
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: newops-secret
+              key: POSTGRES_PASSWORD
+
+        volumeMounts:
+        - name: db-storage
+          mountPath: /var/lib/postgresql/data
+
+      volumes:
+      - name: db-storage
+        persistentVolumeClaim:
+          claimName: newsops-db-pvc
+

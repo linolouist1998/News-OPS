@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: newsops-app
+  namespace: newsops
+  labels:
+    app: newsops-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: newsops-app
+  template:
+    metadata:
+      labels:
+        app: newsops-app
+    spec:
+      containers:
+      - name: newsops-app
+        image: newsops:v1
+        imagePullPolicy: Never
+
+        ports:
+        - containerPort: 8000
+
+        envFrom:
+        - configMapRef:
+            name: newsops-config
+        - secretRef:
+            name: newops-secret
+
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 512Mi
+
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8000
+          initialDelaySeconds: 10
+          periodSeconds: 10
+
+        readinessProbe:
+          httpGet:
+            path: /readyz
+            port: 8000
+          initialDelaySeconds: 5
+          periodSeconds: 5

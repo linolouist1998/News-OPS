@@ -1,0 +1,10 @@
+.env
+.postgres.env
+.postgress.env
+.venv/
+.git/
+**/__pycache__/
+**/*.pyc
+*.zip
+*.dump
+app.backup/

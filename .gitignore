@@ -1,0 +1,27 @@
+# Environment variables and credentials
+.env
+.env.*
+.postgres.env
+secret.yaml
+secrets.yaml
+!*.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Docker image archives
+*.tar
+
+# Logs
+*.log
+
+# IDE settings
+.vscode/
+.idea/
+
+# Private keys
+*.pem
+*.key
+pod.yaml
